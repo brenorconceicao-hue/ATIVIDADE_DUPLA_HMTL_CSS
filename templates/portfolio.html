@@ -1,42 +1,244 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio | Grendal softec</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='portfolio.css') }}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Grendal Softec</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #080d1a;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(8, 13, 26, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      height: 48px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #38bdf8;
+    }
+
+    .nav-links .btn-contato {
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #9333ea);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .portfolio-section {
+      flex: 1;
+      padding: 64px 8%;
+      background-image:
+        linear-gradient(rgba(8, 13, 26, 0.42), rgba(24, 11, 52, 0.52)),
+        var(--portfolio-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .portfolio-content {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.65fr;
+      gap: 32px;
+      align-items: start;
+      background: rgba(10, 17, 36, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .portfolio-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(8, 13, 26, 0.82);
+    }
+
+    .portfolio-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+    }
+
+    .portfolio-main h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .portfolio-main > p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .portfolio-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .portfolio-card {
+      background: rgba(8, 13, 26, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .portfolio-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .portfolio-card p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #64748b;
+      background: rgba(8, 13, 26, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .portfolio-content {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-img {
+        min-height: 200px;
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-section {
+        padding: 36px 5%;
+      }
+
+      .portfolio-content {
+        padding: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Início</a></li>
-        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
-        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
-        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
-        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
-        <li><a href="{{ url_for('contato') }}">Contato</a></li>
-      </ul>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Grendal Softec" class="logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Início</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/portfolio" class="active">Portfólio</a>
+      <a href="/equipe">Equipe</a>
+      <a href="/contato" class="btn-contato">Contato</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Portfólio da Grendal softec</h1>
-    <p>Alguns dos projetos e soluções tecnológicas desenvolvidos pela empresa.</p>
+  <main class="portfolio-section" style="--portfolio-bg: url('{{ url_for('static', filename='img/portfolio.png') }}');">
+    <div class="portfolio-content">
+      <div class="portfolio-media">
+        <img src="{{ url_for('static', filename='img/portfolio-de-produtos-da-c2ti.png') }}" alt="Portfólio de produtos da Grendal Softec" class="portfolio-img" />
+      </div>
 
-    <h2>Sistema de Gestão de Estoque e Vendas</h2>
-    <p>Plataforma web para controlo de produtos, entradas, saídas e relatórios operacionais.</p>
+      <div class="portfolio-main">
+        <span class="badge">Portfólio</span>
+        <h1>Projetos desenvolvidos pela Grendal Softec</h1>
+        <p>Exemplos de soluções digitais criadas para organizar operações, melhorar o atendimento e escalar negócios.</p>
 
-    <h2>Portal Corporativo de Atendimento</h2>
-    <p>Área online para acompanhamento de pedidos, chamados e comunicação com clientes.</p>
+        <div class="portfolio-list">
+          <article class="portfolio-card">
+            <h2>Plataforma de Gestão Operacional</h2>
+            <p>Painel centralizado para acompanhar pedidos, inventário, indicadores e equipes em tempo real.</p>
+          </article>
 
-    <h2>Integração de Dados e APIs</h2>
-    <p>Sincronização automatizada entre sistemas internos e plataformas externas.</p>
+          <article class="portfolio-card">
+            <h2>Portal Web e Área do Cliente</h2>
+            <p>Ambiente digital seguro para consulta de serviços, solicitações e acompanhamento de processos.</p>
+          </article>
+
+          <article class="portfolio-card">
+            <h2>Integração e Automação de Dados</h2>
+            <p>Fluxos automatizados entre sistemas internos e serviços externos para reduzir trabalho manual.</p>
+          </article>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  <footer class="footer">
+    © Grendal Softec — Projeto desenvolvido com Flask.
   </footer>
 </body>
 </html>

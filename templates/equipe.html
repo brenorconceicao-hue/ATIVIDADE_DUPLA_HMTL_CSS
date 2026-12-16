@@ -1,41 +1,244 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Equipa | Grendal softec</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equipa — Grendal Softec</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #080d1a;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(8, 13, 26, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      height: 48px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #38bdf8;
+    }
+
+    .nav-links .btn-contato {
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #9333ea);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .team-section {
+      flex: 1;
+      padding: 64px 8%;
+      background-image:
+        linear-gradient(rgba(8, 13, 26, 0.42), rgba(24, 11, 52, 0.52)),
+        var(--equipe-bg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .team-content {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.65fr;
+      gap: 32px;
+      align-items: start;
+      background: rgba(10, 17, 36, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .team-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(8, 13, 26, 0.82);
+    }
+
+    .team-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+    }
+
+    .team-main h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .team-main > p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .team-card {
+      background: rgba(8, 13, 26, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .team-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .team-card p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #64748b;
+      background: rgba(8, 13, 26, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .team-content {
+        grid-template-columns: 1fr;
+      }
+
+      .team-img {
+        min-height: 200px;
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .team-section {
+        padding: 36px 5%;
+      }
+
+      .team-content {
+        padding: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Início</a></li>
-        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
-        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
-        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
-        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
-        <li><a href="{{ url_for('contato') }}">Contato</a></li>
-      </ul>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Grendal Softec" class="logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Início</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/portfolio">Portfólio</a>
+      <a href="/equipe" class="active">Equipe</a>
+      <a href="/contato" class="btn-contato">Contato</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Equipa da Grendal softec</h1>
-    <p>Profissionais dedicados ao desenvolvimento de software, arquitetura de sistemas e suporte ao cliente.</p>
+  <main class="team-section" style="--equipe-bg: url('{{ url_for('static', filename='img/equipe.png') }}');">
+    <div class="team-content">
+      <div class="team-media">
+        <img src="{{ url_for('static', filename='img/Geral-5-Aes-Para-Ter-Uma-Equipe-de-Sucesso-1874.png') }}" alt="Ações para ter uma equipe de sucesso na Grendal Softec" class="team-img" />
+      </div>
 
-    <h2>Desenvolvimento e Arquitetura</h2>
-    <p>Responsáveis pela criação de aplicações web, sistemas de gestão e integrações seguras.</p>
+      <div class="team-main">
+        <span class="badge">Equipa</span>
+        <h1>Quem faz a Grendal Softec</h1>
+        <p>Profissionais focados em engenharia de software, arquitetura de sistemas e soluções digitais confiáveis para cada cliente.</p>
 
-    <h2>Análise e Produto</h2>
-    <p>Focados em compreender as necessidades do negócio e transformar requisitos em soluções práticas.</p>
+        <div class="team-list">
+          <article class="team-card">
+            <h2>Direção de Tecnologia</h2>
+            <p>Definição da visão técnica, padrões de qualidade e escalabilidade dos sistemas desenvolvidos.</p>
+          </article>
 
-    <h2>Qualidade e Suporte</h2>
-    <p>Garantem estabilidade, boas práticas e acompanhamento contínuo após a entrega.</p>
+          <article class="team-card">
+            <h2>Engenharia de Software</h2>
+            <p>Construção de aplicações web, regras de negócio, integrações e bases de dados seguras.</p>
+          </article>
+
+          <article class="team-card">
+            <h2>Design &amp; Experiência</h2>
+            <p>Interfaces claras, responsivas e pensadas para facilitar o uso diário das equipas.</p>
+          </article>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  <footer class="footer">
+    © Grendal Softec — Projeto desenvolvido com Flask.
   </footer>
 </body>
 </html>

@@ -1,111 +1,278 @@
 <!DOCTYPE html>
-<<<<<<< HEAD
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre | Grendal softec</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre — Grendal Softec</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #080d1a;
+      background-image:
+        linear-gradient(rgba(8, 13, 26, 0.45), rgba(24, 11, 52, 0.55)),
+        url("{{ url_for('static', filename='img/servicos.png') }}");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+      background: rgba(8, 13, 26, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #14c4ff;
+      font-weight: 600;
+    }
+
+    .nav-links .btn-contato {
+      padding: 7px 16px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #14c4ff, #d424ff);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .about-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 8%;
+    }
+
+    .about-panel {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 0.85fr 1.2fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+      background: rgba(10, 16, 30, 0.82);
+      border: 1px solid rgba(212, 36, 255, 0.34);
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .about-media {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 196, 255, 0.28);
+      background: rgba(8, 13, 26, 0.8);
+    }
+
+    .about-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #14c4ff;
+      background: rgba(212, 36, 255, 0.16);
+      border: 1px solid rgba(212, 36, 255, 0.45);
+      border-radius: 6px;
+    }
+
+    .about-intro h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .info-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .info-block h2 {
+      font-size: 1.05rem;
+      color: #14c4ff;
+      margin-bottom: 6px;
+    }
+
+    .info-block p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .values-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .values-title {
+      font-size: 1.05rem;
+      color: #e879f9;
+      margin-bottom: 2px;
+    }
+
+    .value-item {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 3px solid #d424ff;
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+
+    .value-item h3 {
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .value-item p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      background: rgba(8, 13, 26, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 960px) {
+      .about-panel {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+      }
+
+      .about-img {
+        min-height: 200px;
+        max-height: 280px;
+      }
+
+      .about-intro h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Início</a></li>
-        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
-        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
-        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
-        <li><a href="#">Equipa</a></li>
-        <li><a href="#">Contato</a></li>
-      </ul>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Grendal Softec" class="logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Início</a>
+      <a href="/sobre" class="active">Sobre</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/portfolio">Portfólio</a>
+      <a href="/equipe">Equipe</a>
+      <a href="/contato" class="btn-contato">Contato</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Sobre a Grendal softec</h1>
-    <p>Conheça a nossa história, a nossa missão e os valores que orientam a Grendal softec no desenvolvimento de soluções tecnológicas.</p>
-
-    <h2>História</h2>
-    <p>A Grendal softec nasceu com o propósito de criar sistemas e experiências digitais fiáveis, trabalhando lado a lado com cada cliente para simplificar rotinas e apoiar o crescimento do negócio com segurança.</p>
-
-    <h2>Missão</h2>
-    <p>Entregar soluções tecnológicas completas e sob medida que impulsionam a operação dos clientes, reduzem atritos no dia a dia e aceleram resultados de forma sustentável.</p>
-
-    <h2>Valores</h2>
-    <p>Compromisso com a qualidade, visão estratégica, transparência nas relações, atenção aos detalhes e responsabilidade em cada entrega.</p>
-  </main>
-
-  <footer>
-    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
-=======
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sobre | GRENDAL SOFTEC</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/sobre.css') }}">
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="/">GRENDAL SOFTEC</a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="/">Início</a>
-        <a href="/sobre" class="active">Sobre</a>
-        <a href="/servicos">Serviços</a>
-        <a href="/portfolio">Portfólio</a>
-        <a href="/equipe">Equipe</a>
-        <a href="/contato">Contato</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="page-header">
-      <h1>Sobre a GRENDAL SOFTEC</h1>
-      <p>Determinação, aprendizado contínuo e coragem para construir o próprio caminho.</p>
-    </div>
-
-    <article class="story-card">
-      <p class="lead">Toda grande história começa com um sonho. Mas nem todo sonho nasce em condições favoráveis.</p>
-
-      <p>Alguns nascem em meio às dificuldades, às incertezas, aos desafios e à falta de recursos. Nascem quando tudo parece dizer que não vai dar certo, quando o caminho parece impossível e quando desistir parece ser a escolha mais fácil.</p>
-
-      <p class="highlight">Foi assim que começou a jornada da GRENDAL SOFTEC.</p>
-
-      <p>Mais do que uma empresa de tecnologia, a GRENDAL SOFTEC representa uma ideia: a de que a determinação humana é capaz de transformar dificuldades em oportunidades e sonhos em realidade.</p>
-
-      <p>No início, talvez existissem mais perguntas do que respostas. Mais desafios do que conquistas. Mais obstáculos do que caminhos disponíveis.</p>
-
-      <p class="highlight">Mas havia algo que nenhuma dificuldade poderia tirar: a vontade de vencer.</p>
-
-      <p>Cada problema se tornou uma oportunidade de aprender. Cada erro trouxe uma lição. Cada porta fechada serviu como motivação para construir novas possibilidades.</p>
-
-      <div class="choices-box">
-        <p>Enquanto muitos enxergavam limites, a GRENDAL SOFTEC escolheu enxergar potencial.</p>
-        <p>Enquanto o mundo mudava, escolheu evoluir.</p>
-        <p>Enquanto os desafios surgiam, escolheu enfrentá-los.</p>
+  <main class="about-section">
+    <div class="about-panel">
+      <div class="about-media">
+        <img src="{{ url_for('static', filename='img/search.png') }}" alt="Imagem ilustrativa da Grendal Softec" class="about-img" />
       </div>
 
-      <p>Porque a verdadeira inovação não está apenas em criar tecnologias avançadas. Está em ter coragem para pensar diferente, persistência para continuar e inteligência para transformar ideias em soluções que fazem a diferença na vida das pessoas.</p>
+      <div class="about-intro">
+        <span class="badge">SOBRE NÓS</span>
+        <h1>Sobre a Grendal Softec</h1>
+        <p class="lead">Conheça a nossa história, a nossa missão e os valores que orientam a Grendal Softec no desenvolvimento de soluções tecnológicas.</p>
 
-      <p class="highlight">A GRENDAL SOFTEC não nasceu para seguir caminhos prontos. Nasceu para construir os seus próprios caminhos.</p>
+        <div class="info-block">
+          <h2>História</h2>
+          <p>A Grendal Softec nasceu com o propósito de criar sistemas e experiências digitais fiáveis, trabalhando lado a lado com cada cliente para simplificar rotinas e apoiar o crescimento do negócio com segurança.</p>
+        </div>
 
-      <p>Sabemos que o sucesso não acontece da noite para o dia. Ele é construído com trabalho, disciplina, dedicação e, principalmente, com a coragem de continuar mesmo quando os resultados ainda não apareceram.</p>
+        <div class="info-block">
+          <h2>Missão</h2>
+          <p>Entregar soluções tecnológicas completas e sob medida que impulsionam a operação dos clientes, reduzem atritos no dia a dia e aceleram resultados de forma sustentável.</p>
+        </div>
+      </div>
 
-      <blockquote class="manifesto-quote">
-        <p>Nossa maior tecnologia não está nas máquinas, nos códigos ou nos sistemas.</p>
-        <p>Está na nossa capacidade de acreditar, aprender, superar e recomeçar quantas vezes forem necessárias.</p>
-      </blockquote>
-
-      <p class="closing">O futuro pertence àqueles que não têm medo de construí-lo.</p>
-      <p class="closing-sub">E nós estamos apenas começando.</p>
-    </article>
+      <aside class="values-column">
+        <h2 class="values-title">Valores</h2>
+        <div class="value-item">
+          <h3>Qualidade e Atenção aos Detalhes</h3>
+          <p>Compromisso com entregas sólidas, bem estruturadas e pensadas para o uso real.</p>
+        </div>
+        <div class="value-item">
+          <h3>Visão Estratégica e Responsabilidade</h3>
+          <p>Decisões alinhadas ao crescimento sustentável e assumindo o compromisso em cada projeto.</p>
+        </div>
+        <div class="value-item">
+          <h3>Transparência nas Relações</h3>
+          <p>Comunicação clara e parceria próxima em todas as etapas com os clientes.</p>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 GRENDAL SOFTEC — Todos os direitos reservados.</p>
->>>>>>> 2a7ec262a2850a8973c9b2280e3414bb0ac75cb6
+    © Grendal Softec — Projeto desenvolvido com Flask.
   </footer>
 </body>
 </html>

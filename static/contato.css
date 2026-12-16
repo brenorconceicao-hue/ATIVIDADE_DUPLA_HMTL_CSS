@@ -6,59 +6,61 @@
 
 body {
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f4f7fb;
-  color: #16202a;
+  background-color: #071336;
+  background-image: url("img/contato.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #ffffff;
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.topbar {
-  background-color: #ffffff;
+header {
+  background-color: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid #dbe3ec;
+  padding: 1rem 1.5rem;
 }
 
-.topbar-inner {
+header p {
   max-width: 1040px;
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  margin: 0 auto 0.75rem;
 }
 
-.brand {
+header p a {
   font-weight: 700;
   font-size: 1.15rem;
   color: #16202a;
   text-decoration: none;
 }
 
-.nav-links {
+nav {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+nav ul {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: 0.5rem 1.25rem;
 }
 
-.nav-links a {
-  color: #52606d;
+nav a {
   text-decoration: none;
+  color: #52606d;
   font-weight: 500;
   font-size: 0.95rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  background-color: #eef2f7;
-  color: #1d4ed8;
+nav a:hover {
+  color: #0e88d3;
 }
 
-.container {
+main {
   max-width: 1040px;
   width: 100%;
   margin: 2rem auto;
@@ -66,108 +68,79 @@ body {
   flex: 1;
 }
 
-.page-header {
-  margin-bottom: 1.75rem;
-}
-
-.page-header h1 {
+main > h1 {
   font-size: 2rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
+  color: #ffffff;
 }
 
-.page-header p {
-  color: #52606d;
+main > p {
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
 }
 
-.contact-layout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  align-items: start;
+main > h2 {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
 }
 
-.card {
+form {
+  margin-top: 1.5rem;
   background-color: #ffffff;
+  color: #16202a;
   border: 1px solid #dbe3ec;
   border-radius: 12px;
-  padding: 1.4rem;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-.card h2 {
-  font-size: 1.2rem;
-  margin-bottom: 0.85rem;
-}
-
-.info-list {
-  list-style: none;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-}
-
-.info-list a {
-  color: #1d4ed8;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.info-list a:hover {
-  text-decoration: underline;
-}
-
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.4rem;
-}
-
-.alert-success {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-  padding: 0.85rem 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  font-weight: 500;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
+  gap: 0.85rem;
+  max-width: 560px;
 }
 
 label {
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid #dbe3ec;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.95rem;
-  color: #16202a;
-  background-color: #fafbfd;
-}
-
-input:focus,
-textarea:focus {
-  outline: 2px solid rgba(29, 78, 216, 0.25);
-  border-color: #1d4ed8;
-  background-color: #ffffff;
 }
 
 textarea {
-  min-height: 120px;
+  min-height: 110px;
   resize: vertical;
 }
 
-.btn {
-  background-color: #1d4ed8;
+button {
+  align-self: flex-start;
+  background-color: #0e88d3;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #07629c;
+}
+
+footer {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  text-align: center;
+}

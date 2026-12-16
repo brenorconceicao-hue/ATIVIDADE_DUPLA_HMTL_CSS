@@ -1,57 +1,304 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contato | Grendal softec</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato — Grendal Softec</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #080d1a;
+      background-image:
+        linear-gradient(rgba(8, 13, 26, 0.48), rgba(24, 11, 52, 0.58)),
+        url("{{ url_for('static', filename='img/contato.png') }}");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8%;
+      background: rgba(8, 13, 26, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #14c4ff;
+      font-weight: 600;
+    }
+
+    .nav-links .btn-contato {
+      padding: 7px 16px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #14c4ff, #d424ff);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .contact-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 8%;
+    }
+
+    .contact-panel {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+      background: rgba(10, 16, 30, 0.84);
+      border: 1px solid rgba(212, 36, 255, 0.34);
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #14c4ff;
+      background: rgba(212, 36, 255, 0.16);
+      border: 1px solid rgba(212, 36, 255, 0.45);
+      border-radius: 6px;
+    }
+
+    .contact-info h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .channel-box {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 3px solid #14c4ff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .channel-box h2 {
+      font-size: 0.9rem;
+      color: #14c4ff;
+      margin-bottom: 4px;
+    }
+
+    .channel-box p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(8, 13, 26, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #14c4ff;
+    }
+
+    .form-group textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      margin-top: 4px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #14c4ff, #d424ff);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .contact-media {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 196, 255, 0.28);
+      background: rgba(8, 13, 26, 0.8);
+    }
+
+    .contact-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      background: rgba(8, 13, 26, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 980px) {
+      .contact-panel {
+        grid-template-columns: 1fr;
+        padding: 26px 22px;
+      }
+
+      .contact-info h1 {
+        font-size: 1.6rem;
+      }
+
+      .contact-img {
+        min-height: 200px;
+        max-height: 280px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Início</a></li>
-        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
-        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
-        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
-        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
-        <li><a href="{{ url_for('contato') }}">Contato</a></li>
-      </ul>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Grendal Softec" class="logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Início</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/servicos">Serviços</a>
+      <a href="/portfolio">Portfólio</a>
+      <a href="/equipe">Equipe</a>
+      <a href="/contato" class="btn-contato active">Contato</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Contato — Grendal softec</h1>
-    <p>Fale connosco para tirar dúvidas, solicitar um orçamento ou apresentar o seu projeto.</p>
+  <main class="contact-section">
+    <div class="contact-panel">
+      <div class="contact-info">
+        <span class="badge">CONTATO</span>
+        <h1>Fale com a Grendal Softec</h1>
+        <p class="lead">Envie os detalhes do seu projeto ou dúvida para conversarmos sobre a melhor solução para a sua operação.</p>
 
-<<<<<<< HEAD
-    <h2>E-mail</h2>
-    <p>contato@grendalsoftec.com</p>
+        <div class="channel-box">
+          <h2>E-mail</h2>
+          <p>contato@grendalsoftec.com</p>
+        </div>
 
-    <h2>Atendimento</h2>
-    <p>Segunda a sexta-feira, das 9h às 18h.</p>
-=======
-    {% if enviado %}
-      <p>Mensagem recebida com sucesso!</p>git 
-    {% endif %}
+        <div class="channel-box">
+          <h2>Atendimento</h2>
+          <p>Segunda a sexta, em horário comercial</p>
+        </div>
+      </div>
 
-    <form method="POST" action="/contato">
-      <label for="Equipe Grendal">Nome:</label>
-      <input id="Grendal" name="nome" type="text" required>
+      <form class="contact-form" action="/contato" method="post">
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+        </div>
 
-      <label for="email">E-mail:</label>
-      <input id="email" name="email" type="email" required>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="seuemail@empresa.com" required />
+        </div>
 
-      <label for="mensagem">Mensagem:</label>
-      <textarea id="mensagem" name="mensagem" required></textarea>
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Conte o que você precisa desenvolver..." required></textarea>
+        </div>
 
-      <button type="submit">Enviar</button>
-    </form>
->>>>>>> 2a7ec262a2850a8973c9b2280e3414bb0ac75cb6
+        <button type="submit" class="submit-btn">Enviar mensagem</button>
+      </form>
+
+      <div class="contact-media">
+        <img src="{{ url_for('static', filename='img/contato.1.png') }}" alt="Imagem ilustrativa de contato da Grendal Softec" class="contact-img" />
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  <footer class="footer">
+    © Grendal Softec — Projeto desenvolvido com Flask.
   </footer>
 </body>
 </html>
