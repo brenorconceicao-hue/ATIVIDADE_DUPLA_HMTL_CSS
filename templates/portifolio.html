@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Portfólio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio | Grendal softec</title>
 </head>
 <body>
-  <nav>
-    <a href="/">Início</a>
-    <a href="/sobre">Sobre</a>
-    <a href="/servicos">Serviços</a>
-    <a href="/portfolio">Portfólio</a>
-    <a href="/equipe">Equipe</a>
-    <a href="/contato">Contato</a>
-  </nav>
+  <header>
+    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
+        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
+        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
+        <li><a href="{{ url_for('contato') }}">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
-    <h1>Projetos Entregues</h1>
-    {% for projeto in projetos %}
-      <article>
-        <h2>{{ projeto.nome }}</h2>
-        <p><strong>Cliente:</strong> {{ projeto.cliente }}</p>
-        <p><strong>Tecnologias:</strong> {{ projeto.stack }}</p>
-      </article>
-    {% endfor %}
+    <h1>Portfólio da Grendal softec</h1>
+    <p>Alguns dos projetos e soluções tecnológicas desenvolvidos pela empresa.</p>
+
+    <h2>Sistema de Gestão de Estoque e Vendas</h2>
+    <p>Plataforma web para controlo de produtos, entradas, saídas e relatórios operacionais.</p>
+
+    <h2>Portal Corporativo de Atendimento</h2>
+    <p>Área online para acompanhamento de pedidos, chamados e comunicação com clientes.</p>
+
+    <h2>Integração de Dados e APIs</h2>
+    <p>Sincronização automatizada entre sistemas internos e plataformas externas.</p>
   </main>
+
+  <footer>
+    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  </footer>
 </body>
 </html>

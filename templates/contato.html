@@ -1,46 +1,38 @@
-TML
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Contato</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | Grendal softec</title>
 </head>
 <body>
-  <nav>
-    <a href="/">Início</a>
-    <a href="/sobre">Sobre</a>
-    <a href="/servicos">Serviços</a>
-    <a href="/portfolio">Portfólio</a>
-    <a href="/equipe">Equipe</a>
-    <a href="/contato">Contato</a>
-  </nav>
+  <header>
+    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
+        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
+        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
+        <li><a href="{{ url_for('contato') }}">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
-    <h1>Fale Conosco</h1>
-    <p><strong>Endereço:</strong> Av. Exemplo, 100 - Centro</p>
-    <p><strong>E-mail:</strong> contato@empresa.com.br</p>
-    <p>
-      <strong>Redes:</strong>
-      <a href="https://linkedin.com" target="_blank">LinkedIn</a> |
-      <a href="https://github.com" target="_blank">GitHub</a>
-    </p>
+    <h1>Contato — Grendal softec</h1>
+    <p>Fale connosco para tirar dúvidas, solicitar um orçamento ou apresentar o seu projeto.</p>
 
-    {% if enviado %}
-      <p>Mensagem recebida com sucesso!</p>
-    {% endif %}
+    <h2>E-mail</h2>
+    <p>contato@grendalsoftec.com</p>
 
-    <form method="POST" action="/contato">
-      <label for="nome">Nome:</label>
-      <input id="nome" name="nome" type="text" required>
-
-      <label for="email">E-mail:</label>
-      <input id="email" name="email" type="email" required>
-
-      <label for="mensagem">Mensagem:</label>
-      <textarea id="mensagem" name="mensagem" required></textarea>
-
-      <button type="submit">Enviar</button>
-    </form>
+    <h2>Atendimento</h2>
+    <p>Segunda a sexta-feira, das 9h às 18h.</p>
   </main>
+
+  <footer>
+    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  </footer>
 </body>
 </html>

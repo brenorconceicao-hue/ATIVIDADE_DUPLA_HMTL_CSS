@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre | Grendal softec</title>
+</head>
+<body>
+  <header>
+    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
+        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
+        <li><a href="#">Equipa</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Sobre a Grendal softec</h1>
+    <p>Conheça a nossa história, a nossa missão e os valores que orientam a Grendal softec no desenvolvimento de soluções tecnológicas.</p>
+
+    <h2>História</h2>
+    <p>A Grendal softec nasceu com o propósito de criar sistemas e experiências digitais fiáveis, trabalhando lado a lado com cada cliente para simplificar rotinas e apoiar o crescimento do negócio com segurança.</p>
+
+    <h2>Missão</h2>
+    <p>Entregar soluções tecnológicas completas e sob medida que impulsionam a operação dos clientes, reduzem atritos no dia a dia e aceleram resultados de forma sustentável.</p>
+
+    <h2>Valores</h2>
+    <p>Compromisso com a qualidade, visão estratégica, transparência nas relações, atenção aos detalhes e responsabilidade em cada entrega.</p>
+  </main>
+
+  <footer>
+    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  </footer>
+</body>
+</html>

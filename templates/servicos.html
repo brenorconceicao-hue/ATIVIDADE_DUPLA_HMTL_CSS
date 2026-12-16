@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços | Grendal softec</title>
+</head>
+<body>
+  <header>
+    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
+        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
+        <li><a href="#">Equipa</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Sistemas que a Grendal softec desenvolve</h1>
+    <p>Desenvolvemos sistemas sob medida para organizar operações e apoiar o crescimento das empresas.</p>
+
+    <h2>Sistemas de Gestão Empresarial (ERP)</h2>
+    <p>Controle integrado de estoque, vendas, compras, financeiro e rotinas internas.</p>
+
+    <h2>Sistemas Web e Portais Corporativos</h2>
+    <p>Aplicações web e painéis administrativos para gestão online e atendimento a clientes.</p>
+
+    <h2>Automação de Processos e Integrações</h2>
+    <p>Sistemas e APIs para conectar ferramentas, reduzir tarefas manuais e evitar falhas.</p>
+  </main>
+
+  <footer>
+    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  </footer>
+</body>
+</html>

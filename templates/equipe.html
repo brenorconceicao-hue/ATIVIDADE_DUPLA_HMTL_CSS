@@ -1,28 +1,41 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Equipe Grendal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipa | Grendal softec</title>
 </head>
 <body>
-  <nav>
-    <a href="/">Início</a>
-    <a href="/sobre">Sobre</a>
-    <a href="/servicos">Serviços</a>
-    <a href="/portfolio">Portfólio</a>
-    <a href="/equipe">Equipe</a>
-    <a href="/contato">Contato</a>
-  </nav>
+  <header>
+    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
+        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
+        <li><a href="{{ url_for('equipe') }}">Equipa</a></li>
+        <li><a href="{{ url_for('contato') }}">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
-    <h1>Nossa Equipe</h1>
-    {% for pessoa in membros %}
-      <section>
-        <h2>{{ pessoa.nome }}</h2>
-        <p><em>{{ pessoa.cargo }}</em></p>
-        <p>{{ pessoa.bio }}</p>
-      </section>
-    {% endfor %}
+    <h1>Equipa da Grendal softec</h1>
+    <p>Profissionais dedicados ao desenvolvimento de software, arquitetura de sistemas e suporte ao cliente.</p>
+
+    <h2>Desenvolvimento e Arquitetura</h2>
+    <p>Responsáveis pela criação de aplicações web, sistemas de gestão e integrações seguras.</p>
+
+    <h2>Análise e Produto</h2>
+    <p>Focados em compreender as necessidades do negócio e transformar requisitos em soluções práticas.</p>
+
+    <h2>Qualidade e Suporte</h2>
+    <p>Garantem estabilidade, boas práticas e acompanhamento contínuo após a entrega.</p>
   </main>
+
+  <footer>
+    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  </footer>
 </body>
 </html>
