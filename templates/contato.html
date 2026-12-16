@@ -24,11 +24,30 @@
     <h1>Contato — Grendal softec</h1>
     <p>Fale connosco para tirar dúvidas, solicitar um orçamento ou apresentar o seu projeto.</p>
 
+<<<<<<< HEAD
     <h2>E-mail</h2>
     <p>contato@grendalsoftec.com</p>
 
     <h2>Atendimento</h2>
     <p>Segunda a sexta-feira, das 9h às 18h.</p>
+=======
+    {% if enviado %}
+      <p>Mensagem recebida com sucesso!</p>git 
+    {% endif %}
+
+    <form method="POST" action="/contato">
+      <label for="Equipe Grendal">Nome:</label>
+      <input id="Grendal" name="nome" type="text" required>
+
+      <label for="email">E-mail:</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+>>>>>>> 2a7ec262a2850a8973c9b2280e3414bb0ac75cb6
   </main>
 
   <footer>

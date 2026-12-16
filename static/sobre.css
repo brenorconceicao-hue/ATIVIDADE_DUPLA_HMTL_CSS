@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 :root {
   --bg: #f7f5f0;
   --surface: #ffffff;
@@ -8,6 +9,8 @@
   --border: #e5dfd5;
 }
 
+=======
+>>>>>>> 2a7ec262a2850a8973c9b2280e3414bb0ac75cb6
 * {
   box-sizing: border-box;
   margin: 0;
@@ -15,6 +18,7 @@
 }
 
 body {
+<<<<<<< HEAD
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -111,3 +115,100 @@ footer {
   font-size: 0.88rem;
   text-align: center;
 }
+=======
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f7fb;
+  color: #16202a;
+  line-height: 1.75;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbe3ec;
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #16202a;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.nav-links a {
+  color: #52606d;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #eef2f7;
+  color: #1d4ed8;
+}
+
+.container {
+  max-width: 860px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  flex: 1;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.35rem;
+}
+
+.page-header p {
+  color: #52606d;
+}
+
+.story-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #16202a;
+}
+
+.highlight {
+  font-weight: 600;
+  color: #1d4ed8;
+  font-size: 1.05rem;
+>>>>>>> 2a7ec262a2850a8973c9b2280e3414bb0ac75cb6
