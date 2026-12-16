@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-
+from datetime import datetime
 app = Flask(__name__)
 
 
@@ -24,3 +24,7 @@ def contato():
 @app.route("/portfolio")
 def potfolio():
   return render_template("portfolio.html")
+
+if __name__ == "__main__":
+  app.run(debug=True)
+  app.run(debug=True)
