@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipe</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/servicos">Serviços</a>
+    <a href="/portfolio">Portfólio</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/contato">Contato</a>
+  </nav>
+
+  <main>
+    <h1>Nossa Equipe</h1>
+    {% for pessoa in membros %}
+      <section>
+        <h2>{{ pessoa.nome }}</h2>
+        <p><em>{{ pessoa.cargo }}</em></p>
+        <p>{{ pessoa.bio }}</p>
+      </section>
+    {% endfor %}
+  </main>
+</body>
+</html>
