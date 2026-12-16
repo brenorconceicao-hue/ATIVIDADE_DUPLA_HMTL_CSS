@@ -1,0 +1,46 @@
+TML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/servicos">Serviços</a>
+    <a href="/portfolio">Portfólio</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/contato">Contato</a>
+  </nav>
+
+  <main>
+    <h1>Fale Conosco</h1>
+    <p><strong>Endereço:</strong> Av. Exemplo, 100 - Centro</p>
+    <p><strong>E-mail:</strong> contato@empresa.com.br</p>
+    <p>
+      <strong>Redes:</strong>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a> |
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </p>
+
+    {% if enviado %}
+      <p>Mensagem recebida com sucesso!</p>
+    {% endif %}
+
+    <form method="POST" action="/contato">
+      <label for="nome">Nome:</label>
+      <input id="nome" name="nome" type="text" required>
+
+      <label for="email">E-mail:</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfólio</title>
+</head>
+<body>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/servicos">Serviços</a>
+    <a href="/portfolio">Portfólio</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/contato">Contato</a>
+  </nav>
+
+  <main>
+    <h1>Projetos Entregues</h1>
+    {% for projeto in projetos %}
+      <article>
+        <h2>{{ projeto.nome }}</h2>
+        <p><strong>Cliente:</strong> {{ projeto.cliente }}</p>
+        <p><strong>Tecnologias:</strong> {{ projeto.stack }}</p>
+      </article>
+    {% endfor %}
+  </main>
+</body>
+</html>
