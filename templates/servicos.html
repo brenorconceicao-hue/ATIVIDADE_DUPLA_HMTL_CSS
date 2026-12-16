@@ -1,41 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serviços | Grendal softec</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serviços — Grendal Softec</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
-  <header>
-    <p><a href="{{ url_for('index') }}">Grendal softec</a></p>
-    <nav aria-label="Navegação principal">
-      <ul>
-        <li><a href="{{ url_for('index') }}">Início</a></li>
-        <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
-        <li><a href="{{ url_for('servicos') }}">Serviços</a></li>
-        <li><a href="{{ url_for('portfolio') }}">Portfólio</a></li>
-        <li><a href="#">Equipa</a></li>
-        <li><a href="#">Contato</a></li>
-      </ul>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Grendal softec" class="logo" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Início</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/servicos" class="active">Serviços</a>
+      <a href="/portfolio">Portfólio</a>
+      <a href="/equipe">Equipe</a>
+      <a href="/contato" class="btn-contato">Contato</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Sistemas que a Grendal softec desenvolve</h1>
-    <p>Desenvolvemos sistemas sob medida para organizar operações e apoiar o crescimento das empresas.</p>
+  <main class="services-section" style="--bg-servicos: url('{{ url_for('static', filename='img/servicos.png') }}');">
+    <div class="services-content">
+      <span class="badge">Serviços</span>
+      <h1>Soluções que a Grendal softec desenvolve</h1>
+      <p>Desenvolvemos sistemas sob medida para organizar operações e apoiar o crescimento das empresas.</p>
 
-    <h2>Sistemas de Gestão Empresarial (ERP)</h2>
-    <p>Controle integrado de estoque, vendas, compras, financeiro e rotinas internas.</p>
+      <div class="services-list">
+        <article class="service-card">
+          <h2>Sistemas de Gestão Empresarial (ERP)</h2>
+          <p>Controle integrado de estoque, vendas, compras, financeiro e rotinas internas.</p>
+        </article>
 
-    <h2>Sistemas Web e Portais Corporativos</h2>
-    <p>Aplicações web e painéis administrativos para gestão online e atendimento a clientes.</p>
+        <article class="service-card">
+          <h2>Sistemas Web e Portais Corporativos</h2>
+          <p>Aplicações web e painéis administrativos para gestão online e atendimento a clientes.</p>
+        </article>
 
-    <h2>Automação de Processos e Integrações</h2>
-    <p>Sistemas e APIs para conectar ferramentas, reduzir tarefas manuais e evitar falhas.</p>
+        <article class="service-card">
+          <h2>Automação de Processos e Integrações</h2>
+          <p>Sistemas e APIs para conectar ferramentas, reduzir tarefas manuais e evitar falhas.</p>
+        </article>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; Grendal softec — Projeto desenvolvido com Flask.</p>
+  <footer class="footer">
+    © Grendal softec — Projeto desenvolvido com Flask.
   </footer>
 </body>
 </html>
